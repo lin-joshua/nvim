@@ -27,10 +27,3 @@ vim.api.nvim_create_user_command(
   convert_tex_delimiters,
   { desc = 'Convert $...$ to \\(...\\) and $$...$$ to \\[...\\]' }
 )
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "markdown", "tex" },
-  callback = function()
-    vim.opt_local.wrap = false
-  end,
-})
