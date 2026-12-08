@@ -37,9 +37,12 @@ return {
     "nvim-lua/plenary.nvim",
     "stevearc/aerial.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+    "nvim-telescope/telescope-file-browser.nvim",
   },
   keys = {
-    { "<leader>ff", function() require("telescope.builtin").find_files({ cwd = git_root() }) end, desc = "Find files (repo)" },
+    -- File browser at the repo root: an empty prompt lists one folder, typing searches the whole repo.
+    { "<leader>ff", function() require("telescope").extensions.file_browser.file_browser({ path = git_root(), cwd = git_root() }) end, desc = "Browse files (repo)" },
+    { "<leader>fa", function() require("telescope.builtin").find_files({ cwd = git_root() }) end, desc = "Find all files, flat (repo)" },
     { "<leader>fg", function() require("telescope.builtin").live_grep({ cwd = git_root() }) end, desc = "Live grep (repo)" },
     { "<leader>fF", function() require("telescope.builtin").find_files({ cwd = vim.fn.expand("%:p:h") }) end, desc = "Find files (file's dir)" },
     { "<leader>fG", function() require("telescope.builtin").live_grep({ cwd = vim.fn.expand("%:p:h") }) end, desc = "Live grep (file's dir)" },
@@ -53,8 +56,17 @@ return {
     local telescope = require("telescope")
     telescope.setup({
       defaults = { file_ignore_patterns = ignore_patterns() },
+      extensions = {
+        file_browser = {
+          grouped = true, -- folders before files
+          hidden = { file_browser = true, folder_browser = true }, -- show dotfiles like .github
+          auto_depth = true, -- a non-empty prompt searches every subfolder, not just the current one
+          hijack_netrw = false, -- nvim-tree already replaces netrw
+        },
+      },
     })
     pcall(telescope.load_extension, "fzf")
     telescope.load_extension("aerial")
+    telescope.load_extension("file_browser")
   end,
 }
