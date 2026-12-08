@@ -10,6 +10,25 @@ local function git_root()
   return vim.v.shell_error == 0 and root or vim.uv.cwd()
 end
 
+-- Directories whose contents never show up in pickers (caches, VCS data, envs).
+local ignored_dirs = {
+  "__pycache__", ".git", ".venv", "venv", "node_modules", ".ipynb_checkpoints",
+  ".mypy_cache", ".pytest_cache", ".ruff_cache", ".tox", ".eggs",
+}
+-- Lua patterns for individual files.
+local ignored_files = { "%.py[co]$", "%.DS_Store$", "%.egg%-info/" }
+
+-- Match each directory as a whole path component, at the start of the path or after a slash.
+local function ignore_patterns()
+  local patterns = vim.deepcopy(ignored_files)
+  for _, dir in ipairs(ignored_dirs) do
+    local escaped = vim.pesc(dir)
+    table.insert(patterns, "^" .. escaped .. "/")
+    table.insert(patterns, "/" .. escaped .. "/")
+  end
+  return patterns
+end
+
 return {
   "nvim-telescope/telescope.nvim",
   branch = "0.1.x",
@@ -32,7 +51,9 @@ return {
   },
   config = function()
     local telescope = require("telescope")
-    telescope.setup({})
+    telescope.setup({
+      defaults = { file_ignore_patterns = ignore_patterns() },
+    })
     pcall(telescope.load_extension, "fzf")
     telescope.load_extension("aerial")
   end,
