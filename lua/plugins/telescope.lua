@@ -62,6 +62,14 @@ return {
           hidden = { file_browser = true, folder_browser = true }, -- show dotfiles like .github
           auto_depth = true, -- a non-empty prompt searches every subfolder, not just the current one
           hijack_netrw = false, -- nvim-tree already replaces netrw
+          mappings = {
+            i = {
+              -- Plain editing keys: the defaults jump to the parent folder (<BS> on an empty
+              -- prompt) and to the repo root (<C-w>). <C-g> still goes up a folder.
+              ["<bs>"] = false,
+              ["<C-w>"] = { "<c-s-w>", type = "command" }, -- telescope's delete-word
+            },
+          },
         },
       },
     })
