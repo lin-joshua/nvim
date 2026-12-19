@@ -12,7 +12,7 @@ end
 
 -- Deepest folder level the file browser searches outside a git repo. Inside a repo, fd skips
 -- what .gitignore lists, so a search of every subfolder stays small. (Exception: the file
--- /scratch/gpfs/EHAZAN/jl5824/.ignore tells fd and rg to show git-ignored logs/ and runs/.) Outside one nothing
+-- /scratch/gpfs/EYSENBACH/jl5824/.ignore tells fd and rg to show git-ignored logs/ and runs/.) Outside one nothing
 -- prunes the search, and a big folder freezes Neovim: one typed key in the home folder
 -- (140k files) froze it for 54 s. Two levels keep the home and scratch folders under 500 entries.
 local outside_repo_depth = 2
