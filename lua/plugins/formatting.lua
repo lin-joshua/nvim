@@ -9,7 +9,7 @@ return {
         python = { "yapf" },
       },
       formatters = {
-        -- Google style wrapped at 100 to match the colorcolumn, overriding any project config.
+        -- Google style wrapped at 100, overriding any project config.
         -- `continuation_align_style: fixed` gives hanging indents (wrapped args indented a fixed
         -- 4 spaces) instead of aligning them with the opening bracket. `split_before_first_argument`
         -- always breaks right after the opening bracket when a call has to wrap, and
